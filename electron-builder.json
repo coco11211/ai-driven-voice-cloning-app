@@ -1,0 +1,66 @@
+{
+  "appId": "com.voicecloning.studio",
+  "productName": "AI Voice Cloning Studio",
+  "copyright": "Copyright © 2024 Voice Cloning Studio",
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/dist/**/*",
+    "package.json"
+  ],
+  "extraMetadata": {
+    "main": "electron/dist/main.js"
+  },
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "build/icon.ico",
+    "requestedExecutionLevel": "asInvoker",
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "publisherName": "Voice Cloning Studio",
+    "verifyUpdateCodeSignature": false,
+    "fileAssociations": [
+      {
+        "ext": "vcproj",
+        "name": "Voice Cloning Project",
+        "description": "Voice Cloning Project File",
+        "role": "Editor"
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowElevation": true,
+    "allowToChangeInstallationDirectory": true,
+    "installerIcon": "build/icon.ico",
+    "uninstallerIcon": "build/icon.ico",
+    "installerHeaderIcon": "build/icon.ico",
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "AI Voice Cloning Studio",
+    "include": "build/installer.nsh",
+    "deleteAppDataOnUninstall": false,
+    "perMachine": false,
+    "runAfterFinish": true,
+    "menuCategory": true,
+    "license": "LICENSE"
+  },
+  "portable": {
+    "artifactName": "${productName}-${version}-Portable.${ext}"
+  },
+  "publish": {
+    "provider": "github",
+    "releaseType": "release"
+  }
+}
